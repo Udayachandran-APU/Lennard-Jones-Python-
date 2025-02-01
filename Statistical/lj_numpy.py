@@ -1,9 +1,11 @@
+#Show energies graph
 import csv, os
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.animation import PillowWriter
 
 
-box_size = 450 #volume  <- You might have to reduce to like 250 for smaller number of particles so they converge faster
+box_size = 300 #volume  <- You might have to reduce to like 250 for smaller number of particles so they converge faster
 ep = 1 #minimum pottential in u-units (uday-units)
 sig = 100 #distance in u-units where pottential is zero
 offset_limit = 5 #step size
@@ -34,18 +36,49 @@ def dist_pot(particles):
     return pots, pot
 
 
-def show(particles, pot_min, save):
-    file_name = "./images/lj_numpy.jpg"
+def show(particles, n, steps, pot_min, save=False, show=True):
+    file_name = f"./images/{n}_particles.jpg"
     if not os.path.exists("./images"):
         os.mkdir("./images")
 
     fig = plt.figure()
     ax = fig.add_subplot(projection="3d")
-    ax.set_title(f"Mininima: {pot_min}")
+    ax.set_title(f"Mininima of {pot_min:.2f} for {n} particles at {steps} steps")
     ax.scatter(particles[:,0], particles[:,1],particles[:, 2])
-    if save is True: plt.savefig(file_name) 
-    plt.show()
+    ax.set_xlim([0, box_size])
+    ax.set_ylim([0, box_size])
+    ax.set_zlim([0, box_size])
+    ax.text2D(0.01, 0.01, f"v: {box_size}\n", transform=ax.transAxes, fontsize=10)
 
+    if save is True: plt.savefig(file_name) 
+    if show is True: plt.show()
+
+def make_video(coords, n, steps, pot_min, T, nrg):
+    if not os.path.exists("./images"):
+        os.mkdir("./images")
+    
+    fig = plt.figure()
+    ax = fig.add_subplot(projection="3d")
+
+    metadata =  dict(title="Movie", artist="Udayachandran")
+    writer = PillowWriter(fps=15, metadata=metadata)
+    
+    downsample_factor = 100
+    coords = coords[::downsample_factor] #downsample
+    print(f"making gif...")
+    with writer.saving(fig, f"./images/{n}_particles.gif", 200):
+        for i, coord in enumerate(coords):
+            ax.clear()
+            ax.set_title(f"Minima of {pot_min:.2f} for {n} particles at {steps} steps")
+            ax.scatter(coord[:,0], coord[:,1], coord[:, 2])
+            
+            ax.set_xlim([0, box_size])
+            ax.set_ylim([0, box_size])
+            ax.set_zlim([0, box_size])
+            i *= downsample_factor
+            ax.text2D(0.95, 0.05, f"Step: {i}", transform=ax.transAxes, fontsize=12, color="red")
+            ax.text2D(0.01, 0.01, f"v: {box_size}\n t:{T[i]:.5f}\n energies:{nrg[i]:.5f}", transform=ax.transAxes, fontsize=10)
+            writer.grab_frame()
 
 def write_to_csv(pot, pot_o, min_pot):
     data = [pot, pot_o, min_pot]
@@ -58,17 +91,25 @@ def write_to_csv(pot, pot_o, min_pot):
 
 
 if __name__ == "__main__":
-    particles = spawn_particles(20) # <- change number of particles here
-    total_iterations = 70000 # <- change total iterations here
+    #number of particles and iterations
+    n = 3
+    particles = spawn_particles(n) # <- change number of particles here
+    total_iterations = 20000 # <- change total iterations here
+    
+    #temperature stuff
     T = 2
     min_temp = 0.005
     Cooling_rate = 0.9995
     
+    #empty variables to be utilized in the loop
     min_pot  = np.inf
     iteration = 0
+    coords = []
     min_coords = []
+    Temps = []
     energies = np.array([])
     accepts = np.array([])
+    
     while iteration <= total_iterations:
         pots, pot = dist_pot(particles)
         offset_particles = random_offset(particles, iteration, total_iterations)
@@ -85,14 +126,17 @@ if __name__ == "__main__":
             min_coords = np.copy(offset_particles)
             min_pot = pot_o
         energies = np.append(energies, pot_o)
+        coords.append(np.copy(particles))
+        Temps.append(T)
         
         print(iteration)
         T*=Cooling_rate #Annealling stuff
         T = max(T, min_temp) #Making minimum temps so the annealing code doesn't cool it to very small number
         iteration+=1
     
-    show(min_coords, min_pot, save=True) # <- Remove if you have issues with matplotlib and directories
-    print(min_pot)
-    plt.plot(energies)
-    plt.ylim(min_pot, min_pot + 0.2)
-    plt.show()
+    show(min_coords, n, total_iterations, min_pot, True, False) # <- Remove if you have issues with matplotlib and directories
+    make_video(coords, n, total_iterations, min_pot, Temps, energies)
+    #plt.figure()
+    #plt.plot(energies)
+    #plt.ylim(min_pot, min_pot + 0.2)
+    #plt.show()
