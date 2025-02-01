@@ -5,6 +5,6 @@ Old files/
 ignore/
 README.md
 *.csv
-*.jpg
 __pycache__/
 ../images
+/images
