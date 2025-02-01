@@ -1,4 +1,4 @@
-# Introduction
+![image](https://github.com/user-attachments/assets/3b82e532-44c7-49ab-a708-29abbe35bb2e)# Introduction
 This is a monte carlo simulation of lennard jonnes particles. The goal is to optimize relative loation of particles to get the configuration with the lowest energy state. The pottential energy was computed using the [Lennard-Jones potential](https://en.wikipedia.org/wiki/Lennard-Jones_potential)
 
 # Methods
@@ -9,4 +9,4 @@ In terms of other programming related methodolgy, python along with the numpy mo
 
 # Results
 The lennard jonnes clusters being optimized for $n$ particles are shown 
-.
+![image](https://github.com/Udayachandran-APU/Lennard-Jones-Python-/blob/numpy/Statistical/images/2_particles.gif?raw=true)
