@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from matplotlib.animation import PillowWriter
 
 
-box_size = 300 #volume  <- You might have to reduce to like 250 for smaller number of particles so they converge faster
+box_size = 450 #volume  <- You might have to reduce to like 250 for smaller number of particles so they converge faster
 ep = 1 #minimum pottential in u-units (uday-units)
 sig = 100 #distance in u-units where pottential is zero
 offset_limit = 5 #step size
@@ -92,13 +92,13 @@ def write_to_csv(pot, pot_o, min_pot):
 
 if __name__ == "__main__":
     #number of particles and iterations
-    n = 3
+    n = 22
     particles = spawn_particles(n) # <- change number of particles here
-    total_iterations = 20000 # <- change total iterations here
+    total_iterations = 50000 # <- change total iterations here
     
     #temperature stuff
     T = 2
-    min_temp = 0.005
+    min_temp = 0.05
     Cooling_rate = 0.9995
     
     #empty variables to be utilized in the loop

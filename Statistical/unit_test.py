@@ -1,7 +1,8 @@
+import matplotlib
 from lj_numpy import *
-for n in range(2,8):
+for n in range(18,35):
     particles = spawn_particles(n) # <- change number of particles here
-    total_iterations = 30000 # <- change total iterations here
+    total_iterations = 100000 # <- change total iterations here
     
     #temperature stuff
     T = 2
@@ -42,5 +43,6 @@ for n in range(2,8):
         iteration+=1
     
     show(min_coords, n, total_iterations, min_pot, True, False) # <- Remove if you have issues with matplotlib and directories
+    print(f"for numer{n}")
     make_video(coords, n, total_iterations, min_pot, Temps, energies)
-    print(f"{n}is done")
+    matplotlib.pyplot.close()
