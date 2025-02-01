@@ -9,4 +9,21 @@ In terms of other programming related methodolgy, python along with the numpy mo
 
 # Results
 The lennard jonnes clusters being optimized for $n$ particles are shown 
-.
+<p float="left">
+  <img src="https://github.com/Udayachandran-APU/Lennard-Jones-Python-/blob/numpy/Statistical/images/2_particles.gif?raw=true" width="49%"/>
+  <img src="https://github.com/Udayachandran-APU/Lennard-Jones-Python-/blob/numpy/Statistical/images/3_particles.gif?raw=true" width="49%"/>
+</p>
+<p float="left">
+  <img src="https://github.com/Udayachandran-APU/Lennard-Jones-Python-/blob/numpy/Statistical/images/4_particles.gif?raw=true" width="49%"/>
+  <img src="https://github.com/Udayachandran-APU/Lennard-Jones-Python-/blob/numpy/Statistical/images/5_particles.gif?raw=true" width="49%"/>
+</p>
+<p float="left">
+  <img src="https://github.com/Udayachandran-APU/Lennard-Jones-Python-/blob/numpy/Statistical/images/6_particles.gif?raw=true" width="49%"/>
+  <img src="https://github.com/Udayachandran-APU/Lennard-Jones-Python-/blob/numpy/Statistical/images/7_particles.gif?raw=true" width="49%"/>
+</p>
+<p float="left">
+  <img src="https://github.com/Udayachandran-APU/Lennard-Jones-Python-/blob/numpy/Statistical/images/8_particles.gif?raw=true" width="49%"/>
+  <img src="https://github.com/Udayachandran-APU/Lennard-Jones-Python-/blob/numpy/Statistical/images/9_particles.gif?raw=true" width="49%"/>
+</p>
+
+
