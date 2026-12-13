@@ -7,16 +7,13 @@ Monte carlo method was used where the acceptance critera is based of $e^{\frac{E
 
 A canonical (NVT) ensemble was used where number of particles, volume and temperature were kept constant. Although the simulated annealing method gradually reduces temperature, at each step we can say that the we are sampling configurations based off the canonical ensemble
 
-In terms of other programming related methodolgy, python along with the numpy module was used for the code. To visualize the clusters, matplotlib was used. You can check out my [python code](https://github.com/Udayachandran-APU/Lennard-Jones-Python-/blob/main/Statistical/lj_numpy.py).
+In terms of other programming related methodolgy, python along with the numpy module was used for the code. To visualize the clusters, matplotlib was used. You can check out my [python code](https://github.com/Udayachandran-APU/Lennard-Jones-Python-/blob/main/src/lj_numpy.py).
 
 # Results
 The lennard jonnes clusters of $5$ particles being minimized (click to watch):
 
-<p align="center">
-  <a href="https://udayachandran-apu.github.io/Lennard-Jones-Python-/images/5_particles.mp4" target="_blank">
-    <img src="https://raw.githubusercontent.com/Udayachandran-APU/Lennard-Jones-Python-/main/images/5_particles.jpg" width="70%" alt="5 Particles" />
-  </a>
-</p>
+https://github.com/user-attachments/assets/7c6a5b5c-d413-4693-88e8-f007619a03eb
+
 
 Click on the images below to see the .mp4 for the respective clusters, along with calculated minimum energy
 
